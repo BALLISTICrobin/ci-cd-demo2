@@ -1,0 +1,10 @@
+# version key is optional for modern compose v2; works either way
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ci-cd-demo-app:latest
+    ports:
+      - "9090:8080"
+    restart: unless-stopped
