@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -e
-URL="http://localhost:9090/health"
+
+URL="http://app:8080/health"
 TRIES=15
 SLEEP=2
+
 echo "Checking ${URL} ..."
 count=0
 while [ $count -lt $TRIES ]; do
@@ -15,5 +17,6 @@ while [ $count -lt $TRIES ]; do
   fi
   count=$((count+1))
 done
+
 echo "HEALTH CHECK FAILED after $TRIES attempts"
 exit 1
